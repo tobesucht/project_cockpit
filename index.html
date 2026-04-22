@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Cockpit — Personnel Availability</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h1>Project Cockpit</h1>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Projects</div>
+      <ul id="project-list">
+        <!-- filled by JS -->
+      </ul>
+      <button id="add-project-btn" class="btn btn-primary btn-block">+ New Project</button>
+    </nav>
+  </aside>
+
+  <!-- Main content -->
+  <div class="main-area">
+    <header>
+      <button class="sidebar-toggle" id="sidebar-toggle" title="Toggle sidebar">&#9776;</button>
+      <div>
+        <h2 id="page-title">Select a project</h2>
+        <p class="subtitle">Personnel Availability &amp; Saturation</p>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- shown when no project is selected -->
+      <div id="empty-state" class="card empty-state">
+        <p>Create a project using the sidebar to get started.</p>
+      </div>
+
+      <!-- project view (hidden until a project is selected) -->
+      <div id="project-view" style="display:none">
+        <!-- Project Settings -->
+        <section class="card" id="project-settings">
+          <h2>Project Settings</h2>
+          <div class="settings-row">
+            <label>
+              Project Name
+              <input type="text" id="project-name" value="" />
+            </label>
+            <label>
+              Start Month
+              <input type="month" id="start-month" />
+            </label>
+            <label>
+              End Month
+              <input type="month" id="end-month" />
+            </label>
+            <label>
+              Required FTE
+              <input type="number" id="required-fte" value="3" min="0" step="0.5" />
+            </label>
+          </div>
+        </section>
+
+        <!-- Chart -->
+        <section class="card" id="chart-section">
+          <h2>Staffing Saturation</h2>
+          <div class="chart-container">
+            <canvas id="saturation-chart"></canvas>
+          </div>
+          <div id="saturation-summary" class="summary-bar"></div>
+        </section>
+
+        <!-- Personnel Table -->
+        <section class="card" id="personnel-section">
+          <h2>Personnel Allocations</h2>
+          <div class="table-wrapper">
+            <table id="allocation-table">
+              <thead>
+                <tr id="table-header">
+                  <th class="sticky-col">Person</th>
+                  <th class="actions-col"></th>
+                </tr>
+              </thead>
+              <tbody id="table-body"></tbody>
+            </table>
+          </div>
+          <button id="add-person-btn" class="btn btn-primary">+ Add Person</button>
+        </section>
+
+        <!-- Danger zone -->
+        <section class="card danger-zone">
+          <button id="delete-project-btn" class="btn btn-danger">Delete this project</button>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
